@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SABLE TEST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --bg: #000000;
+  --surface: #000000;
+  --primary: #ffffff;
+  --secondary: #ccff00;
+  --tertiary: #ff0055;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --border: 4px solid #ffffff;
+  --shadow: 8px 8px 0px #ccff00;
+  --shadow-pink: 8px 8px 0px #ff0055;
+  --shadow-white: 8px 8px 0px #ffffff;
+}
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--primary);
+  font-family: var(--font-display);
+}
+body {
+  background-color: var(--bg);
+  color: var(--primary);
+  overflow-x: hidden;
+  line-height: 1.1;
+}
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--bg);
+  border-bottom: var(--border);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+}
+.logo {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary);
+  text-decoration: none;
+  letter-spacing: -1px;
+  background: var(--tertiary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: var(--border);
+  box-shadow: 4px 4px 0px var(--secondary);
+}
+nav {
+  display: flex;
+  gap: 2rem;
+}
+nav a {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  transition: all 0.1s ease;
+}
+nav a:hover {
+  background: var(--secondary);
+  color: var(--bg);
+  border: 2px solid var(--primary);
+  box-shadow: 4px 4px 0px var(--primary);
+}
+section {
+  min-height: 100vh;
+  padding: 10rem 3rem 6rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: var(--border);
+  position: relative;
+}
+.hero {
+  background: var(--bg);
+  overflow: hidden;
+}
+.hero-content {
+  max-width: 1400px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 16rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+.highlight-yellow {
+  color: var(--secondary);
+  background: var(--primary);
+  color: var(--bg);
+  padding: 0 1rem;
+}
+.highlight-pink {
+  color: var(--tertiary);
+  -webkit-text-stroke: 3px var(--primary);
+}
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: var(--secondary);
+  color: var(--bg);
+  border-top: var(--border);
+  border-bottom: var(--border);
+  padding: 1.5rem 0;
+  white-space: nowrap;
+  box-shadow: var(--shadow-white);
+  margin: 4rem 0;
+  transform: rotate(-2deg);
+}
+.ticker-move {
+  display: inline-block;
+  animation: ticker 20s linear infinite;
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ticker-move span {
+  margin-right: 3rem;
+  -webkit-text-stroke: 2px var(--bg);
+  color: transparent;
+}
+.ticker-move span.solid {
+  color: var(--bg);
+  -webkit-text-stroke: 0px;
+}
+@keyframes ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.grid-brutal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 4rem;
+}
+.card {
+  background: var(--bg);
+  border: var(--border);
+  padding: 3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px var(--secondary);
+}
+.card:nth-child(even) {
+  box-shadow: var(--shadow-pink);
+}
+.card:nth-child(even):hover {
+  box-shadow: 12px 12px 0px var(--tertiary);
+}
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  line-height: 0.9;
+}
+.card p {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  color: #cccccc;
+}
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--secondary);
+  color: var(--bg);
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--primary);
+  align-self: flex-start;
+}
+.kinetic-section {
+  background: var(--secondary);
+  color: var(--bg);
+}
+.kinetic-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 10rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  margin-bottom: 3rem;
+  color: var(--bg);
+}
+.kinetic-box {
+  background: var(--bg);
+  color: var(--primary);
+  border: var(--border);
+  padding: 4rem;
+  box-shadow: 12px 12px 0px var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.kinetic-box p {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+.btn-brutal {
+  background: var(--tertiary);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1.5rem 3rem;
+  border: var(--border);
+  box-shadow: 6px 6px 0px var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  transition: all 0.05s ease;
+}
+.btn-brutal:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px var(--primary);
+  background: var(--secondary);
+  color: var(--bg);
+}
+.terminal-section {
+  background: var(--bg);
+}
+.terminal {
+  background: #050505;
+  border: var(--border);
+  box-shadow: var(--shadow-pink);
+  padding: 3rem;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  max-width: 900px;
+  width: 100%;
+}
+.terminal-header {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 1rem;
+}
+.dot {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--primary);
+}
+.dot-1 { background: var(--tertiary); }
+.dot-2 { background: var(--secondary); }
+.dot-3 { background: var(--primary); }
+.terminal-body {
+  color: var(--secondary);
+  line-height: 1.6;
+}
+.terminal-prompt {
+  color: var(--tertiary);
+}
+.contact-section {
+  background: var(--bg);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.form-group input, .form-group textarea {
+  background: var(--bg);
+  border: var(--border);
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--primary);
+  box-shadow: 4px 4px 0px var(--secondary);
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none;
+  box-shadow: 6px 6px 0px var(--tertiary);
+  background: #111;
+}
+footer {
+  background: var(--secondary);
+  color: var(--bg);
+  padding: 4rem 3rem;
+  border-top: var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+@media(max-width: 1024px) {
+  .grid-brutal {
+    grid-template-columns: 1fr;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  header {
+    padding: 1rem 1.5rem;
+  }
+  nav {
+    display: none;
+  }
+  section {
+    padding: 8rem 1.5rem 4rem 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#hero" class="logo">SABLE.TEST</a>
+  <nav>
+    <a href="#features">Systems</a>
+    <a href="#kinetic">Kinetic</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#contact">Execute</a>
+  </nav>
+</header>
+
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h1>SABLE <span class="highlight-yellow">TEST</span> <span class="highlight-pink">PROJECT</span></h1>
+    <p style="font-family: var(--font-mono); font-size: 2rem; max-width: 900px; margin-bottom: 3rem; line-height: 1.2;">
+      RAW BRUTALIST ARCHITECTURE. HIGH-VELOCITY TEXT KINETICS. UNCOMPROMISING DIGITAL INFRASTRUCTURE.
+    </p>
+    <a href="#contact" class="btn-brutal">INITIALIZE PROTOCOL</a>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-move">
+      <span>NO COMPROMISE</span> <span class="solid">PURE BRUTALISM</span> <span>ZERO FLUFF</span> <span class="solid">MAX SPEED</span> <span>SABLE TEST</span> <span class="solid">SYSTEM ACTIVE</span>
+      <span>NO COMPROMISE</span> <span class="solid">PURE BRUTALISM</span> <span>ZERO FLUFF</span> <span class="solid">MAX SPEED</span> <span>SABLE TEST</span> <span class="solid">SYSTEM ACTIVE</span>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 style="font-family: var(--font-display); font-size: clamp(3rem, 8vw, 10rem); font-weight: 900; text-transform: uppercase; line-height: 0.9;">CORE MODULES</h2>
+  <div class="grid-brutal">
+    <div class="card">
+      <div>
+        <span class="card-num">01</span>
+        <h3>TEXT KINETICS</h3>
+        <p>High-frequency kinetic typography engine built for raw visual dominance and zero latency.</p>
+      </div>
+      <a href="#contact" class="btn-brutal" style="padding: 1rem; font-size: 1rem;">DEPLOY</a>
+    </div>
+    <div class="card">
+      <div>
+        <span class="card-num">02</span>
+        <h3>HARD EDGES</h3>
+        <p>Unforgiving grid systems paired with high-contrast color tokens and brutalist shadows.</p>
+      </div>
+      <a href="#contact" class="btn-brutal" style="padding: 1rem; font-size: 1rem;">DEPLOY</a>
+    </div>
+    <div class="card">
+      <div>
+        <span class="card-num">03</span>
+        <h3>RAW SPEED</h3>
+        <p>Optimized vanilla DOM manipulation ensuring instant load times and responsive feedback loops.</p>
+      </div>
+      <a href="#contact" class="btn-brutal" style="padding: 1rem; font-size: 1rem;">DEPLOY</a>
+    </div>
+  </div>
+</section>
+
+<section id="kinetic" class="kinetic-section">
+  <h2>KINETIC OVERLOAD</h2>
+  <div class="kinetic-box">
+    <p id="kinetic-text">TESTING SYSTEM INTEGRITY AT MAXIMUM VELOCITY...</p>
+    <div style="display: flex; gap: 2rem;">
+      <button class="btn-brutal" id="speed-btn">ACCELERATE</button>
+      <button class="btn-brutal" style="background: var(--secondary); color: var(--bg);" id="invert-btn">INVERT SYSTEM</button>
+    </div>
+  </div>
+</section>
+
+<section id="terminal" class="terminal-section">
+  <h2 style="font-family: var(--font-display); font-size: clamp(3rem, 8vw, 10rem); font-weight: 900; text-transform: uppercase; line-height: 0.9; margin-bottom: 3rem;">SYSTEM LOGS</h2>
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="dot dot-1"></div>
+      <div class="dot dot-2"></div>
+      <div class="dot dot-3"></div>
+    </div>
+    <div class="terminal-body" id="terminal-output">
+      <span class="terminal-prompt">&gt;</span> initializing sable_test.exe...<br>
+      <span class="terminal-prompt">&gt;</span> loading brutalist design system tokens...<br>
+      <span class="terminal-prompt">&gt;</span> typography constraints verified...<br>
+      <span class="terminal-prompt">&gt;</span> awaiting operator input...<br>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <h2 style="font-family: var(--font-display); font-size: clamp(3rem, 8vw, 10rem); font-weight: 900; text-transform: uppercase; line-height: 0.9; margin-bottom: 3rem;">TRANSMIT</h2>
+  <div class="contact-grid">
+    <div>
+      <p style="font-family: var(--font-mono); font-size: 2rem; line-height: 1.3; margin-bottom: 2rem;">
+        ESTABLISH CONNECTION WITH THE SABLE TEST CORE. NO COMPROMISE. NO DELAY.
+      </p>
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--secondary);">
+        STATUS: ONLINE<br>
+        PROTOCOL: BRUTALIST KINETIC<br>
+        LOCATION: GLOBAL MESH
+      </div>
+    </div>
+    <form class="contact-form" id="main-form">
+      <div class="form-group">
+        <label for="name">Operator ID</label>
+        <input type="text" id="name" required placeholder="ENTER NAME">
+      </div>
+      <div class="form-group">
+        <label for="email">Frequency / Email</label>
+        <input type="email" id="email" required placeholder="ENTER EMAIL">
+      </div>
+      <div class="form-group">
+        <label for="message">Transmission Data</label>
+        <textarea id="message" rows="4" required placeholder="ENTER MESSAGE"></textarea>
+      </div>
+      <button type="submit" class="btn-brutal">TRANSMIT DATA</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>SABLE TEST PROJECT</div>
+  <div>MMXXIV</div>
+</footer>
+
+<script>
+const kineticTexts = [
+  "TESTING SYSTEM INTEGRITY AT MAXIMUM VELOCITY...",
+  "BRUTALISM IS NOT AN AESTHETIC. IT IS THE TRUTH.",
+  "RAW CODE. ZERO BLOAT. MAXIMUM PERFORMANCE.",
+  "SABLE TEST PROTOCOL ACTIVE AND ACCELERATING."
+];
+
+let textIndex = 0;
+const kineticEl = document.getElementById("kinetic-text");
+const speedBtn = document.getElementById("speed-btn");
+const invertBtn = document.getElementById("invert-btn");
+const kineticSection = document.getElementById("kinetic");
+
+speedBtn.addEventListener("click", () => {
+  textIndex = (textIndex + 1) % kineticTexts.length;
+  kineticEl.textContent = kineticTexts[textIndex];
+  
+  const terminalOut = document.getElementById("terminal-output");
+  const timestamp = new Date().toLocaleTimeString();
+  terminalOut.innerHTML += `<br><span class="terminal-prompt">&gt;</span> [${timestamp}] kinetic text shifted to index ${textIndex}`;
+});
+
+let inverted = false;
+invertBtn.addEventListener("click", () => {
+  inverted = !inverted;
+  if(inverted) {
+    kineticSection.style.background = "#ff0055";
+    kineticSection.style.color = "#000000";
+  } else {
+    kineticSection.style.background = "#ccff00";
+    kineticSection.style.color = "#000000";
+  }
+  
+  const terminalOut = document.getElementById("terminal-output");
+  const timestamp = new Date().toLocaleTimeString();
+  terminalOut.innerHTML += `<br><span class="terminal-prompt">&gt;</span> [${timestamp}] system color inversion executed`;
+});
+
+const form = document.getElementById("main-form");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nameVal = document.getElementById("name").value;
+  const terminalOut = document.getElementById("terminal-output");
+  const timestamp = new Date().toLocaleTimeString();
+  
+  terminalOut.innerHTML += `<br><span class="terminal-prompt">&gt;</span> [${timestamp}] TRANSMISSION RECEIVED FROM: ${nameVal.toUpperCase()}`;
+  terminalOut.innerHTML += `<br><span class="terminal-prompt">&gt;</span> [${timestamp}] STATUS: SUCCESS. DATA LOGGED.`;
+  
+  alert("TRANSMISSION SUCCESSFUL. DATA RECORDED IN SYSTEM LOGS.");
+  form.reset();
+});
+
+const observerOptions = {
+  threshold: 0.1
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.opacity = "1";
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('section').forEach(section => {
+  section.style.opacity = "0.9";
+  section.style.transition = "opacity 0.4s ease";
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
